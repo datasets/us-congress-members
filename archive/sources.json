@@ -1,0 +1,18 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "legislators-historical.json",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-historical.json",
+      "bytes": 13481179,
+      "sha256": "adbef12e6da609a2d1e4629d0f421d7907a9bb2776c9a0a812059f9728b4735e"
+    },
+    {
+      "name": "legislators-current.json",
+      "url": "https://unitedstates.github.io/congress-legislators/legislators-current.json",
+      "bytes": 1473494,
+      "sha256": "8f25323ed63d8277f4a462e7305a8372716a5df8f43befd590f50089dbd0fd49"
+    }
+  ]
+}

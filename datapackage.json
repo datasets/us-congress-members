@@ -1,0 +1,351 @@
+{
+  "name": "us-congress-members",
+  "title": "Members of the US Congress",
+  "description": "Every member of the US Congress since 1789, with every term, party and birthday, plus a summary of each Congress. The median member was 58 when the 119th Congress met in 2025, up from 49 in 1981.",
+  "keywords": [
+    "members of congress",
+    "us congress age",
+    "women in congress",
+    "congress members list",
+    "us senators and representatives",
+    "congressional terms"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero 1.0 (public domain dedication), as stated by the unitedstates/congress-legislators project.",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "unitedstates/congress-legislators: members of the United States Congress, 1789-present (legislators-historical.json, legislators-current.json)",
+      "path": "https://github.com/unitedstates/congress-legislators"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 120,
+    "gate": {
+      "resources": {
+        "members": {
+          "minRows": 12700,
+          "key": "bioguide_id"
+        },
+        "terms": {
+          "minRows": 45000
+        },
+        "congress-summary": {
+          "minRows": 119,
+          "key": "congress"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/congress-summary.csv",
+      "name": "congress-summary",
+      "title": "Each Congress since 1789: members at its start, women, median age and parties",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "congress"
+        ],
+        "fields": [
+          {
+            "name": "congress",
+            "type": "integer",
+            "description": "Congress number (1st from 1789; the 119th met in 2025)."
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "Legal start of the Congress's period: 4 March of odd years to 1933, 3 January from 1935."
+          },
+          {
+            "name": "first_met",
+            "type": "date",
+            "description": "Date the Congress first met: the most common House term start date in its period (our method)."
+          },
+          {
+            "name": "members",
+            "type": "integer",
+            "description": "People in Congress at its first meeting (a term covering that date or starting within 14 days of it). Includes non-voting House delegates."
+          },
+          {
+            "name": "house_members",
+            "type": "integer",
+            "description": "Of those, members of the House, including non-voting delegates and the resident commissioner."
+          },
+          {
+            "name": "senators",
+            "type": "integer",
+            "description": "Of those, senators."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women among the members."
+          },
+          {
+            "name": "women_share",
+            "type": "number",
+            "description": "Women as a percentage of members.",
+            "unit": "percent"
+          },
+          {
+            "name": "median_age",
+            "type": "number",
+            "description": "Median of members' ages in whole years on the first-meeting date (a half where the two middle values differ), for members with a known birthday.",
+            "unit": "years"
+          },
+          {
+            "name": "members_with_birthday",
+            "type": "integer",
+            "description": "Members whose birthday is known (all but a handful after 1900)."
+          },
+          {
+            "name": "democrats",
+            "type": "integer",
+            "description": "Member-chamber seats held by Democrats."
+          },
+          {
+            "name": "republicans",
+            "type": "integer",
+            "description": "Seats held by Republicans (the modern Republican Party, from 1855; earlier 'Republican' records, Jefferson's party, count as others)."
+          },
+          {
+            "name": "others",
+            "type": "integer",
+            "description": "Seats held by other parties, independents or members with no party recorded."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/members.csv",
+      "name": "members",
+      "title": "Every member of Congress since 1789",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "bioguide_id"
+        ],
+        "fields": [
+          {
+            "name": "bioguide_id",
+            "type": "string",
+            "description": "Biographical Directory of the US Congress identifier."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name (official full name where given)."
+          },
+          {
+            "name": "birthday",
+            "type": "string",
+            "description": "Date of birth (YYYY-MM-DD) where known; empty otherwise."
+          },
+          {
+            "name": "gender",
+            "type": "string",
+            "description": "M or F, as recorded by the source.",
+            "constraints": {
+              "enum": [
+                "M",
+                "F"
+              ]
+            }
+          },
+          {
+            "name": "first_term_start",
+            "type": "date",
+            "description": "Start of the member's first term."
+          },
+          {
+            "name": "last_term_end",
+            "type": "date",
+            "description": "End of the member's last (or current) term."
+          },
+          {
+            "name": "house_terms",
+            "type": "integer",
+            "description": "Number of House terms."
+          },
+          {
+            "name": "senate_terms",
+            "type": "integer",
+            "description": "Number of Senate terms (each normally six years; appointments and special elections count as terms)."
+          },
+          {
+            "name": "first_party",
+            "type": "string",
+            "description": "Party in the first term (empty where not recorded)."
+          },
+          {
+            "name": "last_party",
+            "type": "string",
+            "description": "Party in the last term."
+          },
+          {
+            "name": "states",
+            "type": "string",
+            "description": "States represented, semicolon-separated, in order."
+          },
+          {
+            "name": "currently_serving",
+            "type": "boolean",
+            "description": "true if in the source's list of current members."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/terms.csv",
+      "name": "terms",
+      "title": "Every term served in Congress since 1789",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "bioguide_id",
+            "type": "string",
+            "description": "Member identifier (see members)."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Member's name."
+          },
+          {
+            "name": "chamber",
+            "type": "string",
+            "description": "House or Senate.",
+            "constraints": {
+              "enum": [
+                "House",
+                "Senate"
+              ]
+            }
+          },
+          {
+            "name": "start",
+            "type": "date",
+            "description": "Term start (usually the date the Congress first met, or the date a later member took office)."
+          },
+          {
+            "name": "end",
+            "type": "date",
+            "description": "Term end (scheduled end, or earlier date of death or resignation where the source records it)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Two-letter state or territory code."
+          },
+          {
+            "name": "district",
+            "type": "string",
+            "description": "House district number (0 for at-large; -1 where unknown in early records); empty for the Senate."
+          },
+          {
+            "name": "party",
+            "type": "string",
+            "description": "Party for this term, as recorded by the source."
+          },
+          {
+            "name": "how",
+            "type": "string",
+            "description": "For some modern terms, how the member took office (e.g. appointment, special-election); usually empty."
+          }
+        ],
+        "primaryKey": [
+          "bioguide_id",
+          "chamber",
+          "start"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "median-age",
+      "title": "The median member of Congress was 58 in 2025, up from 49 in 1981",
+      "description": "Median age of members of the US House and Senate on the day each Congress first met, 1789-2025. It rose from 49 in 1981 to a peak of 59.5 in 2021.",
+      "resources": [
+        "congress-summary"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.median_age)",
+            "as": "age"
+          },
+          {
+            "calculate": "toDate(datum.first_met)",
+            "as": "date"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "color": "#111827",
+          "point": {
+            "size": 12,
+            "color": "#111827"
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "age",
+            "type": "quantitative",
+            "title": "Median age (years)",
+            "scale": {
+              "zero": false
+            }
+          },
+          "tooltip": [
+            {
+              "field": "congress",
+              "title": "Congress"
+            },
+            {
+              "field": "first_met",
+              "title": "First met"
+            },
+            {
+              "field": "age",
+              "title": "Median age"
+            },
+            {
+              "field": "women",
+              "title": "Women"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Re-fetches the unitedstates/congress-legislators files (updated as members change) and rebuilds data/*.csv.
+# Runs every Monday (UTC). When the data changed it passes the data gate (datasets/datapressr) and is
+# committed to main (data/ and archive/sources.json; the 15 MB source files are not committed); an issue
+# flags the quoted figures for an agent. The build fails, and nothing is pushed, if a record is malformed.
+name: update
+on:
+  schedule:
+    - cron: "47 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch congress-legislators files
+        run: python3 scripts/fetch.py
+      - name: Build CSVs
+        run: python3 scripts/build.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit to main when the data changed; flag the quoted figures for an agent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Data unchanged; nothing to do"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ archive/sources.json
+          git commit -m "Rebuild from updated congress-legislators data"
+          git push origin HEAD:main
+          git diff --stat HEAD~1 -- data/ > /tmp/stat.txt
+          if ! gh issue list --state open --search "in:title quoted figures" --json number -q '.[0].number' | grep -q .; then
+            gh issue create --title "us-congress-members data refreshed: update the quoted figures" --body "The refresh found changed congress-legislators data; the data gate passed and the data is on main. For an agent (no human review needed): update README.md (lede, What stands out), the datapackage.json description and the view title, and fact-check any changed headline number. This issue stays open across refreshes; close it after updating. Latest diff: $(cat /tmp/stat.txt)"
+          fi
