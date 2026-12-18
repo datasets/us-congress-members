@@ -1,7 +1,7 @@
 {
   "name": "us-congress-members",
   "title": "Members of the US Congress",
-  "description": "Every member of the US Congress since 1789, with every term, party and birthday, plus a summary of each Congress. The median member was 58 when the 119th Congress met in 2025, up from 49 in 1981.",
+  "description": "The median member of Congress was 58 when the 119th Congress met in 2025, up from 49 in 1981. Every member of the US Congress since 1789, with every term, party and birthday, plus a summary of each Congress.",
   "keywords": [
     "members of congress",
     "us congress age",
@@ -303,11 +303,7 @@
         "mark": {
           "type": "line",
           "strokeWidth": 2,
-          "color": "#111827",
-          "point": {
-            "size": 12,
-            "color": "#111827"
-          }
+          "color": "#111827"
         },
         "encoding": {
           "x": {

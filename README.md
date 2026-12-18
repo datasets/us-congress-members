@@ -1,4 +1,4 @@
-Every member of the US Congress since 1789, with every term, party and birthday, plus a summary of each Congress. The median member was 58 when the 119th Congress met in 2025, up from 49 in 1981. From the unitedstates/congress-legislators project, which compiles the Biographical Directory of the US Congress and official sources.
+The median member of Congress was 58 when the 119th Congress met in 2025, up from 49 in 1981. Every member of the US Congress since 1789, with every term, party and birthday, plus a summary of each Congress. From the unitedstates/congress-legislators project, which compiles the Biographical Directory of the US Congress and official sources.
 
 Updated weekly from the source (see Upkeep).
 
